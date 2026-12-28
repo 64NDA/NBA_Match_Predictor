@@ -8,3 +8,8 @@ Append-only. One line per step: done / found / next.
 - Branch `agent/nba-brief` created off main. TASKS.md, STATUS.md, LOG.md, REVIEW.md added.
 - Resources: 8 CPU, ~14 GB RAM free, 936 GB disk on /work, Python 3.13, /toolchain available. No GPU needed (CPU-only per brief).
 - Next: T0.2 venv + pytest; then Phase 1 audit (T1.1–T1.6).
+- T0.2 done: venv `/work/nba-venv` ready; pytest 19 passed / 15 skipped (data-dependent skips). Commit e8e1c2e.
+- T1.1/T1.3: code+leakage audit delegated to subagent (background), notes → /work/nba-notes/code-audit.md.
+- T1.2 done: headline reproduced EXACTLY from data/app/backtest_v3.parquet — walk-forward (seasons 2021-2024, 5,281 games): v3 live 67.1% · 0.606, Elo 64.8% · 0.627, home 55.5% · 0.687 — all match README/V3_RESULTS.md. GOTCHA: the parquet also contains the 2025-26 holdout (1,321 games); filter season <= 2024. Commit 0c7a69d.
+- T1.4 done: sealed test = 2025-26 (verified once against committed metrics: 69.0% · 0.591, matches). Protocol: no tuning/selection on it; final eval only at end of phase 3; historical numbers unverified. Re-seal impossible (2026-27 incomplete).
+- Next: T1.5 closing-lines data research (in progress), T1.6 phase 1 report when audit lands.
