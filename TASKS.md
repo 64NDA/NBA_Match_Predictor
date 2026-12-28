@@ -22,10 +22,15 @@ Rules: CPU only · free public data only · commit on `agent/*` branches only ·
 - [x] T2.3 Rank by expected value vs effort → /shared/out/nba-2-methods.md §5: Tier 1 post-hoc (E1 calibration, E6 derivation check, E8a blend, subset diagnostic — runnable NOW on committed artifacts) vs Tier 2 rebuild-gated (E2 market-as-feature, E9 external ratings, E3/E4/E5/E7/E10). KEY GATE (tested): stats.nba.com times out here → model-fit experiments need a SportsDataverse-based rebuild (effort significant) or Phase 3 concludes "no improvement; market is the benchmark".
 
 ## Phase 3 — experiments (≤30, one change each)
-- [ ] T3.0 Lock protocol: one change per experiment; LOG.md entry with all four metrics; keep only if it beats current best across walk-forward folds by more than fold-to-fold noise; sealed test run once, at the end; accuracy >~72% or big jumps treated as probable leakage.
-- [ ] T3.x Experiments get their own task entries as they are conceived.
-- [ ] T3.9 Run the sealed test once → `/shared/out/nba-3-experiments.md`.
-- [ ] T3.10 Design (do not schedule) the daily job: fetch games, predict before tip-off, score yesterday, report drift.
+- [x] T3.0 Protocol locked 2026-12-28 before any run: one change each; four metrics + paired 2-SE per entry; keep only if beats current best across folds by > fold noise; calibration/blend weights fitted on earlier-season OOF only; sealed test once at end; >~72% or jumps = leakage suspicion. Full text: /shared/out/nba-3-experiments.md §1.
+- [x] T3.1 E1 calibration (isotonic+Platt, per-fold) — REJECTED: isotonic worse in all 3 folds (+0.010/+0.006/+0.004 ll, 0.7-1.3 SE), Platt neutral. Tail miscalibration stable; recalibration adds variance only.
+- [x] T3.2 E6 p_home derivation check — CONFIRMED SOUND: p_home = Φ(pred_margin/σ), σ≈11.7, mean |diff| 0.005, refit changes ll ≤0.0015. No weakness in margin→prob step.
+- [x] T3.3 E8a v3⊕market blend (per-fold weights on earlier seasons) — KEPT as variant: pooled −0.0075 ll vs v3 (2.3 SE, n=3,890) but indistinguishable from market alone (−0.0017). Imports market info, not modeling skill. Primary model stays v3; blend w=0.59 documented. Sealed subset confirms ordering (blend 0.6218 ≤ market 0.6239 < v3 0.6310 ll, n=553, within noise).
+- [x] T3.4 Subset diagnostic (rest/B2B/playoff/fav-size/confidence) — gap DIFFUSE: market edge uniform +0.003..+0.009 ll, playoff ≈ equal, B2B fine. No exploitable pocket → no targeted model change justified.
+- [x] T3.5 Rebuild decision — NO REBUILD: headroom vs market = 1 SE; stats.nba.com blocked (tested); SportsDataverse adaptation costly + injury layer degrades; repo already tested nonlinear ML without gain. Honest "no improvement" per brief, now evidenced.
+- [x] T3.9 Sealed test 2025-26 run ONCE (2026-12-28): n=553 matched (42% coverage, non-random subset) — blend w=0.59 best ll 0.6218 (v3 0.6310, market 0.6239); ordering matches walk-forward, all diffs within noise. Full-holdout v3 0.6896/0.5910/0.2032 from committed json (UNVERIFIED, repo peeked twice) reported for continuity only. PHASE 3 CLOSED — no further holdout evaluation.
+- [x] T3.10 Daily job designed (not scheduled): SportsDataverse fetch → serving_v3 predict (T−60 injuries if reachable, else roster inference w/ confidence flag) → next-morning scoring → weekly drift report vs market; alert thresholds: rolling ll > market + 2 SE, acc < 60%/50 games, daily Brier > 0.30. No retraining without paired test + user go-ahead. Full text: /shared/out/nba-3-experiments.md §5.
+- Full report: /shared/out/nba-3-experiments.md
 
 ## Phase 4 — live in-game prediction
 - [ ] T4.1 Survey free historical play-by-play and live feeds: options, limits, terms, delay.
