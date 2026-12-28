@@ -33,8 +33,12 @@ Rules: CPU only · free public data only · commit on `agent/*` branches only ·
 - Full report: /shared/out/nba-3-experiments.md
 
 ## Phase 4 — live in-game prediction
-- [ ] T4.1 Survey free historical play-by-play and live feeds: options, limits, terms, delay.
-- [ ] T4.2 Win-probability model from score, time left, possession, pre-game rating; calibration by game phase.
-- [ ] T4.3 Mid-game patterns: runs, foul trouble, lineup changes, shooting vs expectation; allow for chance findings from testing many patterns.
-- [ ] T4.4 Replay demo: past games as if live, win probability + patterns that held up; measure compute speed.
-- [ ] T4.5 Build-or-don't-build recommendation with architecture, risks, next steps → `/shared/out/nba-4-live.md`.
+- [x] T4.1 PBP source: SportsDataverse `espn_nba_pbp` release (per-season parquet 8-40 MB, 2002→, no signup, tested). Downloaded 4 seasons (files 2015/2018/2021/2024 = end-year labels, verified: 2024 file spans 2023-10-24→2024-06-17): 2,354,280 plays, 5,110 games; schema carries running score, clock, season_type, and embedded game_spread (99.9% coverage) = market line inside the feed. stats.nba.com still blocked; balldontlie 401; SportsDataverse is nightly → no free real-time feed.
+- [x] T4.2 WP model: LR on 9 state features (margin, time_frac, period, possession, pre-game spread implied + interactions), walk-forward both directions (2015+2018 → 2021+2024 and reverse): ll 0.4462/0.4459 vs constant 0.6931, spread-only 0.612/0.592, margin-only 0.499/0.505. GBM no better (0.464/0.445) → LR kept. Calibration near-perfect at tails (0.024→0.028; 0.991→0.992); mid-band ±2-3 pts direction-dependent. Last-2-min plays: model 0.21/0.23 vs spread 0.64.
+- [x] T4.3 Patterns (4 seasons): 14.5 lead changes/game (median 12; 7% zero); 10.9% of plays WP<0.10; 40.1% of games reach WP<0.1; close games (|margin|≤2, n=512,723): home-possession WP 0.556 vs away 0.566 (near-symmetric; away edge flagged as attribution artifact, not a finding); 27.5% of Q4 plays |margin|>15; 957 games home trailed >10 at Q4 start → won 43 (4.5%, home side only).
+- [x] T4.4 Replay demo: 2023-24 conf semis G6 OKC@DAL 2024-05-18, final 117-116 (externally verified vs NBA.com/SiriusXM schedule). Model trained on 2015+2018 files only. Tracked full arc: DAL 0.59 → 0.24 (OKC middle run) → 0.55 (Q4 comeback); final-4-min swings PJW three +0.217, Kyrie three +0.200 → 0.723. Figure: /shared/out/nba-4-replay.png. Compute: LR fit ~seconds, inference <1 ms/play.
+- [x] T4.5 Recommendation: BUILD as replay/analysis module (cheap, calibrated, free nightly data, no v3-path contact); DO NOT BUILD as live betting signal (live lines as efficient as pre-game — embedded game_spread is the live line; no free real-time feed; latency edge unattainable). Architecture sketch + risks in report §5.
+- Full report: /shared/out/nba-4-live.md (masters: /work/nba-notes/reports/, repo reports/)
+
+## ALL PHASES COMPLETE (2026-12-28)
+Reports in /shared/out + repo reports/ + /work/nba-notes/reports/ (host process cleared /shared/out twice mid-session; copies committed to repo for durable delivery via courier PR #2).
