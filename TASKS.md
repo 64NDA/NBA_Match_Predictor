@@ -6,7 +6,7 @@ Rules: CPU only · free public data only · commit on `agent/*` branches only ·
 
 ## Phase 0 — workspace
 - [x] T0.1 Confirm repo access; branch `agent/nba-brief` off main (8093b7d); create TASKS/STATUS/LOG/REVIEW.
-- [~] T0.2 Venv `/work/nba-venv` (via `/toolchain/bin/mkenv`), install deps, run `pytest` (34 tests), note result.
+- [x] T0.2 Venv `/work/nba-venv` (via `/toolchain/bin/mkenv`), install deps, run `pytest`: **19 passed, 15 skipped** (34 total; skips are data-dependent), 1.4 s.
 
 ## Phase 1 — audit
 - [ ] T1.1 Read the pipeline (`src/nbapred/`: data → features → models → serving); notes in `/work/nba-notes/code-audit.md`.
