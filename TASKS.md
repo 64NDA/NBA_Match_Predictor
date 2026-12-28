@@ -10,9 +10,9 @@ Rules: CPU only · free public data only · commit on `agent/*` branches only ·
 
 ## Phase 1 — audit
 - [ ] T1.1 Read the pipeline (`src/nbapred/`: data → features → models → serving); notes in `/work/nba-notes/code-audit.md`.
-- [ ] T1.2 Reproduce headline: walk-forward 2021-22→2024-25 live, claimed **67.1% · 0.606**, from committed `data/app/` artifacts; record exact commands.
+- [x] T1.2 Reproduce headline: walk-forward 2021-22→2024-25 live = **67.1% · 0.606** reproduced exactly from `data/app/backtest_v3.parquet` (5,281 games, seasons 2021-2024). Elo 64.8% · 0.627 and home 55.5% · 0.687 also match. Note: the parquet also contains the 2025-26 holdout (1,321 games) — filter by `season <= 2024`. Scripts: `/work/nba-notes/repro_split.py`.
 - [ ] T1.3 Leakage audit: injury-report timing (T−60), season averages, random splits, roster-move dates; verify the no-look-ahead tests actually cover every feature.
-- [ ] T1.4 Sealed-test protocol for 2025-26 (latest complete season). Repo already looked at it twice → REVIEW.md Q1; do not evaluate until end of phase 3.
+- [x] T1.4 Sealed-test protocol: 2025-26 (latest complete season) is the sealed test. Repo already evaluated it twice + numbers verified against committed parquet once (matches: 69.0% · 0.591). Protocol: NO model selection or tuning on it; final evaluation only at end of phase 3; all historical 2025-26 numbers labeled unverified. Re-sealing impossible (2026-27 not complete). REVIEW.md Q1 updated.
 - [ ] T1.5 Baselines: home-always-wins, Elo, closing lines (check whether free line data exists).
 - [ ] T1.6 Phase 1 report: accuracy, log loss, Brier, calibration + proposed experiment list → `/shared/out/nba-1-audit.md`.
 
