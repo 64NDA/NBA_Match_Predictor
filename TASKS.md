@@ -17,9 +17,9 @@ Rules: CPU only · free public data only · commit on `agent/*` branches only ·
 - [x] T1.6 Phase 1 report written 2026-12-28 → `/shared/out/nba-1-audit.md`: pipeline map, leakage verdict, baseline table (incl. market + calibration), sealed-protocol note, 8 ranked experiment proposals (E1 calibration, E2 market-as-feature, …). PHASE 1 COMPLETE.
 
 ## Phase 2 — methods survey
-- [ ] T2.1 Survey published/open-source approaches: Elo, Glicko, logistic regression, gradient boosting, random forest, small neural nets, ensembles; margin and score-distribution targets.
-- [ ] T2.2 Feature survey: rest, back-to-backs, travel, lineup on/off strength, player-weighted injuries, pace and matchup style.
-- [ ] T2.3 Rank by expected value vs effort → `/shared/out/nba-2-methods.md`.
+- [x] T2.1 Survey published/open-source approaches: Elo, Glicko, logistic regression, gradient boosting, random forest, small neural nets, ensembles; margin and score-distribution targets. DONE 2026-12-28 → /shared/out/nba-2-methods.md §3 (papers/blogs read, labelled; all sit in the 65-68% band; nonlinear ML no clearly better than ridge at this sample size; market-as-feature is the biggest measured gap).
+- [x] T2.2 Feature survey: rest, back-to-backs, travel, lineup on/off strength, player-weighted injuries, pace and matchup style. DONE 2026-12-28 → §4: repo already covers most; missing = closing line, external ratings (SportsDataverse, tested downloadable), officials; injury PDFs have no free mirror.
+- [x] T2.3 Rank by expected value vs effort → /shared/out/nba-2-methods.md §5: Tier 1 post-hoc (E1 calibration, E6 derivation check, E8a blend, subset diagnostic — runnable NOW on committed artifacts) vs Tier 2 rebuild-gated (E2 market-as-feature, E9 external ratings, E3/E4/E5/E7/E10). KEY GATE (tested): stats.nba.com times out here → model-fit experiments need a SportsDataverse-based rebuild (effort significant) or Phase 3 concludes "no improvement; market is the benchmark".
 
 ## Phase 3 — experiments (≤30, one change each)
 - [ ] T3.0 Lock protocol: one change per experiment; LOG.md entry with all four metrics; keep only if it beats current best across walk-forward folds by more than fold-to-fold noise; sealed test run once, at the end; accuracy >~72% or big jumps treated as probable leakage.

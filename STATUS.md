@@ -1,14 +1,15 @@
 # STATUS.md
 
-Updated: 2026-12-28 (phase 1 COMPLETE)
-Phase: 1 (audit) — DONE; starting phase 2 (methods survey)
+Updated: 2026-12-28 (phase 2 COMPLETE; phase 3 Tier 1 starting)
+Phase: 2 (methods survey) — DONE; phase 3 (experiments) starting with Tier 1 post-hoc
 Mode: continuous hands-off execution per user directive (2026-12-28): run phases 1-4 without waiting, verify outputs continuously, post a progress note after each step.
-Current task: T2.1/T2.2 methods + feature survey → T2.3 ranking report
-- Phase 1 done (2026-12-28): pipeline mapped, leakage audit verdict = NO material leakage (6 minor findings, incl. 3 instances of test-window selection → walk-forward numbers mildly inflated; sealed holdout is the honest estimate). Baselines: home 55.5% · Elo 64.8% · market 68.2%/0.600 · v3 67.1%/0.606 (walk-forward); calibration computed (v3 tails slightly off; market overconfident on heavy favs). Report: /shared/out/nba-1-audit.md. Notes: /work/nba-notes/code-audit.md.
+Current task: T3 Tier 1 experiments (E1 calibration, E6 derivation check, E8a blend, subset diagnostic) on committed artifacts
+- Phase 2 done (2026-12-28): survey + ranking → /shared/out/nba-2-methods.md. KEY GATE (tested): stats.nba.com times out here → model-fit experiments are rebuild-gated (SportsDataverse releases verified working as free alternative: box scores 1994→, PBP 2002→, player-impact ratings 1997→ downloaded OK). Post-hoc experiments run on committed parquet. REVIEW.md Q2/Q3/Q4 resolved.
+- Phase 1 done (2026-12-28): leakage verdict = NO material leakage (6 minor findings); baselines home 55.5% · Elo 64.8% · market 68.2%/0.600 · v3 67.1%/0.606; report /shared/out/nba-1-audit.md.
 - Subagent audit failed after 2h/99 calls ("context compression" infra error, no output) → audit redone by main agent, serially. No further delegation unless needed; local strata only per budget directive.
-- Next: phase 2 survey (T2.1-T2.3) → phase 3 experiments (≤30, one change each, paired 2-SE, sealed test once at end) → phase 4 live-prediction assessment.
+- Next: Tier 1 experiments → rebuild decision (SportsDataverse adaptation vs "no improvement; market is benchmark") → sealed test once at end → phase 4 live assessment.
 - T1.5 done (2026-12-28): free closing-lines data found + market baseline computed. Market ≈68.2%/0.600 beats v3 ≈67.3%/0.605 on matched games. Notes: /work/nba-notes/closing_lines_findings.md
 - Budget note (user 2026-12-28): keep delegation on local strata model (free); API-provider subagents cost money — £50 total limit, check budget before delegating to paid providers. Local sub model is heavy/serial-ish — run one at a time.
-Blocked: nothing yet (watch items in REVIEW.md: Q2 backfill access, Q3 closing lines)
+Blocked: nothing yet (REVIEW.md Q2 resolved: stats.nba.com blocked, SportsDataverse works)
 Sealed test: 2025-26 season — NOT evaluated until end of phase 3 (see REVIEW.md Q1: repo already peeked twice).
 Working notes: /work/nba-notes/ (outside the repo)

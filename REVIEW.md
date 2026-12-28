@@ -10,14 +10,22 @@ Options: (a) accept the contaminated holdout with an explicit caveat, (b) re-sea
 Files: README.md, analysis/V3_RESULTS.md, data/app/holdout_metrics_v3.json.
 Until resolved: all historical 2025-26 numbers are **unverified**.
 
-## Q2 — Backfill access (data)
-Full reproduction of player ratings may need the play-by-play backfill (~3 h, `scripts/backfill_v3.py stats`)
-via nba_api; stats.nba.com blocks many cloud/datacenter IPs. Our egress IP type (WSL2 host) is untested.
-Committed `data/app/` artifacts may be enough for the audit — try that first. If blocked, ask the user.
+## Q2 — Backfill access (data) — RESOLVED 2026-12-28 (tested)
+Full reproduction needs raw data. TESTED from this environment: **stats.nba.com times out** (connection
+hangs, no HTTP response) — matches the datacenter-IP concern. GitHub (raw/API/release assets) and PyPI are
+reachable. **Working free alternative found + tested:** SportsDataverse GitHub releases (ESPN-based):
+team box scores 1994→, player box scores, PBP 2002→ (~6 GB), rosters, game rosters, officials, standings,
+and published player-impact ratings (RAPM/adj-RAPM/SPM/BPM/WAR + DARKO-style projections, 1997→) —
+downloaded `nba_player_impact_2024.parquet` successfully. balldontlie API now requires a key (401) →
+excluded (no sign-ups rule). Consequence: model-fit-changing experiments are rebuild-gated (schema
+adaptation, effort significant; injury PDFs have no free mirror). Post-hoc experiments (calibration,
+blends, diagnostics) run on committed artifacts — see /shared/out/nba-2-methods.md §5.
 
-## Q3 — Closing lines (baselines)
-README says closing lines (~68–70% accuracy) are the real bar, and no line data is committed.
-Free sources for historical closing lines are limited. Decide whether this baseline matters; if yes, ask the user.
+## Q3 — Closing lines (baselines) — RESOLVED 2026-12-28
+Free sources found without sign-ups: `aaryanshah607/nba-line-sheet` (23,609 games 2007-2026; ML columns
+swapped in source — fix validated) + `minmaxxxer/pinnacle-historical-odds` (2024-25 cross-check agrees).
+Market baseline: 68.2%/0.600/0.207 on 5,127 matched games. Details: /work/nba-notes/closing_lines_findings.md.
 
-## Q4 — Headline numbers pending reproduction
-All README headline results (67.1% · 0.606 walk-forward etc.) are **unverified** until T1.2 reproduces them.
+## Q4 — Headline numbers pending reproduction — RESOLVED 2026-12-28
+T1.2 reproduced the headline EXACTLY from data/app/backtest_v3.parquet: walk-forward 2021-22→2024-25
+live = 67.1% · 0.606 · 0.209 (5,281 games); Elo 64.8% · 0.627; home 55.5% · 0.687. Verified.
